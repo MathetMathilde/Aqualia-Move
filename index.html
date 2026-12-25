@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dff5f4">
+<title>Aqualia Move — Mon entraînement</title>
+<style>
+:root{--ink:#174b59;--muted:#557780;--aqua:#dff5f4;--mint:#e7f7ed;--blue:#bde8f4;--violet:#eee9fb;--card:rgba(255,255,255,.82);--line:#c9e6e5;--accent:#27889a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#e9fbfb,#eaf7ed 55%,#f2effc);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:26px 18px 18px;background:linear-gradient(120deg,#c8eef5,#dff7e9);border-bottom:1px solid var(--line)}
+h1{font-size:27px;margin:0;letter-spacing:-.7px}header p{margin:5px 0 0;color:var(--muted)}
+main{max-width:760px;margin:auto;padding:14px 14px 92px}
+nav{display:flex;gap:7px;overflow:auto;padding:10px 0 14px;position:sticky;top:0;background:rgba(235,249,247,.92);backdrop-filter:blur(12px);z-index:3}
+nav button,.btn{border:0;border-radius:14px;padding:10px 13px;background:#fff;color:var(--ink);font-weight:650;box-shadow:0 2px 9px #2c718015;white-space:nowrap}
+nav button.active,.btn.primary{background:#247f91;color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 13px;box-shadow:0 5px 18px #3a89900c}
+h2{font-size:19px;margin:0 0 10px}h3{font-size:16px;margin:0 0 6px}
+.small{font-size:13px;color:var(--muted)}.tag{display:inline-block;border-radius:99px;background:var(--mint);padding:4px 9px;font-size:12px;font-weight:700;color:#286c59}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.stack{display:grid;gap:9px}
+.exercise{border:1px solid var(--line);border-radius:15px;padding:12px;background:#fff}
+.exercise p{margin:5px 0;color:var(--muted);font-size:13px}
+label{font-weight:650;font-size:13px;display:block;margin:8px 0 4px}
+select,input,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px;background:#fff;color:var(--ink);font:inherit}
+input[type=checkbox]{width:auto;transform:scale(1.15);margin-right:7px}
+.progress{height:9px;border-radius:99px;background:#e4eeee;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#49a9b5,#72c7a2);width:0}
+.hidden{display:none!important}.day{border-left:4px solid #65b6bd;padding-left:12px;margin:12px 0}
+footer{font-size:12px;color:var(--muted);text-align:center;padding:12px}
+button{cursor:pointer}button:focus,select:focus,input:focus{outline:2px solid #65b6bd;outline-offset:2px}
+@media(min-width:650px){.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+</style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Aqualia Move">
+</head>
+<body>
+<header><h1>🌊 Aqualia Move</h1><p>Mon carnet de callisthénie, de force et de souplesse</p></header>
+<main>
+<nav>
+<button class="active" data-tab="home">Accueil</button><button data-tab="plan">Planning</button><button data-tab="library">Exercices</button><button data-tab="progress">Progression</button>
+</nav>
+<section id="home">
+<div class="card">
+ <div class="row"><div><span class="tag">Cycle de départ · 12 semaines</span><h2 style="margin-top:9px">On progresse à son rythme.</h2></div><div style="font-size:34px">🫧</div></div>
+ <p class="small">3 séances principales par semaine · 25 à 30 minutes · sans matériel obligatoire.</p>
+ <div class="progress"><span id="weekbar"></span></div><p class="small" id="weeklabel">Semaine 1 sur 12</p>
+ <label for="week">Semaine actuelle</label><select id="week"></select>
+</div>
+<div class="card"><h2>Cette semaine</h2><div id="homechecks" class="stack"></div><p class="small" id="count"></p></div>
+<div class="card"><h2>Les 6 axes du programme</h2><div class="two">
+<div>💪 Force et callisthénie</div><div>🧩 Abdominaux et stabilité</div><div>🌿 Renforcement du dos</div><div>🌊 Mobilité du dos</div><div>🦵 Souplesse des jambes</div><div>⚖️ Équilibre et coordination</div></div></div>
+<div class="card"><h2>Règle d'or</h2><p class="small">Une bonne technique avant plus de répétitions. Une tension douce pendant les étirements est acceptable ; douleur, pincement, engourdissement ou vertige = on arrête. Garde des jours de récupération.</p></div>
+</section>
+<section id="plan" class="hidden">
+<div class="card"><h2>Planning hebdomadaire</h2>
+<div class="day"><b>Lundi · Force + dos + abdominaux</b><p class="small">Échauffement, pompes adaptées, squats, bird-dog, Y-T-W, gainage et équilibre.</p></div>
+<div class="day"><b>Mardi · Mobilité facultative</b><p class="small">5 à 8 minutes de mouvements doux du dos et des hanches, seulement si tu en as envie.</p></div>
+<div class="day"><b>Mercredi · Souplesse + grand écart facial</b><p class="small">Mobilité du dos, psoas, ischio-jambiers, demi-grand écart et stabilité.</p></div>
+<div class="day"><b>Jeudi · Repos</b></div>
+<div class="day"><b>Vendredi · Callisthénie + dos + équilibre</b><p class="small">Pompes, préparation L-sit, V inversé, renforcement du dos et abdominaux.</p></div>
+<div class="day"><b>Samedi · Activité libre ou repos</b></div><div class="day"><b>Dimanche · Repos</b></div>
+</div>
+<div class="card"><h2>Valider une séance</h2><p class="small">Coche uniquement une séance réellement effectuée. Tu peux ajouter une note dans Progression.</p><div id="planchecks" class="stack"></div></div>
+</section>
+<section id="library" class="hidden">
+<div class="card"><h2>Bibliothèque d'exercices</h2><p class="small">Choisis un mouvement pour voir les consignes et ses étapes de progression.</p><label for="filter">Famille</label><select id="filter"><option value="all">Toutes</option><option>Force</option><option>Dos</option><option>Abdominaux</option><option>Mobilité du dos</option><option>Souplesse jambes</option><option>Équilibre</option></select></div>
+<div id="exercises" class="stack"></div>
+</section>
+<section id="progress" class="hidden">
+<div class="card"><h2>Mon carnet de progression</h2><p class="small">Les informations sont enregistrées dans le stockage local de ce navigateur sur cet appareil.</p>
+<label for="notes">Mes sensations / ce que j'ai appris</label><textarea id="notes" rows="5" placeholder="Ex. : j'ai gardé une posture plus stable, cet exercice était encore difficile..."></textarea>
+<button class="btn primary" id="savenotes" style="margin-top:9px">Enregistrer ma note</button><p class="small" id="saved"></p></div>
+<div class="card"><h2>Mes séances validées</h2><div id="history"></div></div>
+<div class="card"><h2>Comment augmenter la difficulté ?</h2><ol class="small"><li>Répéter la version actuelle avec une posture contrôlée.</li><li>Quand elle devient confortable sur plusieurs séances, essayer la prochaine étape.</li><li>Ne pas augmenter en même temps les répétitions, la durée et la difficulté.</li><li>Si la technique se dégrade, revenir à l'étape précédente.</li></ol></div>
+</section>
+<footer>Aqualia Move · Version personnelle de suivi · Pas de compte ni d'abonnement</footer>
+</main>
+<script>
+const data=[
+{n:"Pompes",c:"Force",d:"Renforcent les pectoraux, les épaules et les triceps. Garde le corps aligné et les mains sous ou légèrement plus larges que les épaules.",s:["Pompes contre un mur","Pompes inclinées sur un support stable","Pompes sur les genoux","Pompes classiques"],dose:"2 séries de 5 à 8 répétitions",tip:"Descends seulement aussi bas que tu peux garder le contrôle. Pas besoin d'aller à l'échec."},
+{n:"Squat",c:"Force",d:"Travaille les jambes et la coordination. Pieds stables, genoux dans la direction des orteils, dos confortable.",s:["Assis-debout depuis une chaise stable","Demi-squat","Squat au poids du corps","Squat avec pause contrôlée"],dose:"2 séries de 8 à 12 répétitions",tip:"Garde les talons au sol et choisis une amplitude confortable."},
+{n:"Bird-dog",c:"Dos",d:"Travaille la stabilité du tronc et du dos. À quatre pattes, tends le bras et la jambe opposés sans faire pivoter le bassin.",s:["Tendre une jambe seule","Tendre un bras seul","Bras et jambe opposés","Maintien de 3 à 5 secondes"],dose:"2 séries de 6 à 8 par côté",tip:"Le bassin reste stable ; fais moins grand si tu te déséquilibres."},
+{n:"Y-T-W au sol",c:"Dos",d:"Allongée sur le ventre, déplace les bras en Y, en T puis en W. Soulève-les légèrement sans hausser les épaules.",s:["Mouvements des bras sans les décoller","Petits décollages en Y","Petits décollages en T","Enchaînement Y-T-W"],dose:"1 à 2 séries de 4 à 6 dans chaque forme",tip:"Mouvement petit et lent. Le cou reste détendu."},
+{n:"Reverse snow angels",c:"Dos",d:"Sur le ventre, fais glisser les bras sur les côtés dans une amplitude confortable pour travailler le contrôle des épaules et des omoplates.",s:["Glisser les bras avec le front posé","Petite amplitude","Amplitude un peu plus large si confortable"],dose:"1 à 2 séries de 6 à 8",tip:"Ne cambre pas le bas du dos pour lever les bras."},
+{n:"Gainage avant",c:"Abdominaux",d:"Sur les avant-bras et les genoux ou les pieds, garde une ligne stable et continue de respirer.",s:["Gainage contre un mur","Gainage incliné sur support stable","Gainage sur les genoux","Gainage sur les pieds"],dose:"2 séries de 10 à 20 secondes",tip:"Arrête la série avant que le bassin ne s'affaisse."},
+{n:"Dead bug",c:"Abdominaux",d:"Sur le dos, bras vers le plafond et genoux pliés. Éloigne lentement un bras et la jambe opposée, puis alterne.",s:["Bouger un talon au sol","Bouger un bras seul","Bras et jambe opposés sur petite amplitude","Amplitude plus grande si le dos reste confortable"],dose:"2 séries de 6 à 8 par côté",tip:"Garde le mouvement lent et respire."},
+{n:"Gainage latéral",c:"Abdominaux",d:"Sur un avant-bras, genoux pliés au début. Soulève doucement les hanches en gardant le corps aligné.",s:["Depuis les genoux avec maintien court","Depuis les genoux 10 à 15 secondes","Jambes tendues si maîtrisé"],dose:"2 séries de 10 à 15 secondes par côté",tip:"Ne laisse pas l'épaule s'enfoncer."},
+{n:"Cat-Cow",c:"Mobilité du dos",d:"À quatre pattes, arrondis doucement le dos puis reviens vers une légère extension. Bouge avec la respiration.",s:["Petite amplitude","Amplitude confortable plus fluide","Coordination avec la respiration"],dose:"1 à 2 séries de 6 à 10",tip:"Ce n'est pas une compétition d'amplitude ; évite de forcer la nuque."},
+{n:"Posture de l'enfant",c:"Mobilité du dos",d:"Depuis les genoux, recule doucement les hanches vers les talons et tends les bras devant toi, selon ton confort.",s:["Mains sur un coussin ou support","Bras devant, amplitude confortable","Incliner les bras légèrement à droite puis à gauche"],dose:"2 fois 15 à 30 secondes",tip:"Place un coussin sous les hanches si nécessaire. Ne force pas les genoux."},
+{n:"Thread the Needle",c:"Mobilité du dos",d:"À quatre pattes, glisse un bras sous l'autre et laisse le haut du dos tourner doucement.",s:["Glisser le bras sur une petite amplitude","Maintenir 10 secondes","Répéter avec une respiration lente"],dose:"2 fois 15 à 20 secondes par côté",tip:"Le mouvement vient du haut du dos, sans tirer sur l'épaule."},
+{n:"Sphinx doux",c:"Mobilité du dos",d:"Allongée sur le ventre, prends appui sur les avant-bras et soulève doucement le haut du buste si cela reste confortable.",s:["Allongée à plat, respirer","Petit appui sur les avant-bras","Sphinx léger"],dose:"1 à 2 fois 10 à 20 secondes",tip:"Aucune douleur ni pincement dans le bas du dos. Reviens à plat si inconfort."},
+{n:"Étirement du psoas",c:"Souplesse jambes",d:"En fente à genou, avance très légèrement le bassin en gardant le buste droit.",s:["Fente courte avec support","Petit déplacement du bassin","Maintien confortable"],dose:"2 fois 15 à 25 secondes par côté",tip:"Serre légèrement les fessiers et évite de creuser le bas du dos."},
+{n:"Demi-grand écart",c:"Souplesse jambes",d:"Depuis une position à genoux, tends une jambe devant toi et recule doucement les hanches. Le dos reste long.",s:["Genou légèrement fléchi","Jambe plus tendue si confortable","Inclinaison légère depuis les hanches"],dose:"2 fois 15 à 25 secondes par jambe",tip:"Ne tire pas sur le genou et ne cherche pas à toucher le pied."},
+{n:"Équilibre sur une jambe",c:"Équilibre",d:"Près d'un mur ou d'un support stable, tiens-toi sur un pied et regarde un point fixe.",s:["Deux doigts sur un support","Une main proche du support","Sans toucher si stable"],dose:"2 fois 10 à 20 secondes par jambe",tip:"La sécurité passe avant le temps tenu."},
+{n:"Préparation L-sit",c:"Force",d:"Assise, mains près des hanches, pousse doucement dans les mains. Les pieds peuvent rester au sol.",s:["Placement des mains et poussée légère","Décoller légèrement le bassin si possible","Tuck très bref avec support adapté et sans douleur"],dose:"3 essais de 3 à 5 secondes",tip:"Ne force pas les poignets. Le L-sit complet est un objectif avancé."},
+{n:"V inversé préparatoire",c:"Équilibre",d:"Mains au sol, hanches vers le haut et pieds au sol. Travaille l'appui des épaules sans te renverser.",s:["Position à quatre pattes, pousser le sol","V inversé genoux légèrement pliés","V inversé confortable avec épaules actives"],dose:"2 fois 10 à 15 secondes",tip:"Pas de kick-up ni de handstand seul. Apprentissage inversé avec encadrement."}
+];
+const keys=["Mon","Mer","Ven"];let state=JSON.parse(localStorage.getItem("aqualiaMove")||'{"week":1,"done":{},"notes":""}');
+function save(){localStorage.setItem("aqualiaMove",JSON.stringify(state))}
+function weekKey(){return String(state.week)}
+function doneArr(){return state.done[weekKey()]||[]}
+function setDone(i,v){let a=doneArr();a=v?[...new Set([...a,i])]:a.filter(x=>x!==i);state.done[weekKey()]=a;save();renderChecks()}
+function renderChecks(){let h=keys.map((k,i)=>`<label><input type="checkbox" ${doneArr().includes(i)?"checked":""} onchange="setDone(${i},this.checked)"> ${["Lundi – Force + dos + abdominaux","Mercredi – Souplesse + mobilité","Vendredi – Callisthénie + équilibre"][i]}</label>`).join("");document.getElementById("homechecks").innerHTML=h;document.getElementById("planchecks").innerHTML=h;document.getElementById("count").textContent=doneArr().length+" séance(s) validée(s) sur 3 cette semaine.";document.getElementById("weekbar").style.width=(state.week/12*100)+"%";document.getElementById("weeklabel").textContent=`Semaine ${state.week} sur 12`;document.getElementById("history").innerHTML=Array.from({length:12},(_,i)=>`<p class="small">Semaine ${i+1} : ${(state.done[String(i+1)]||[]).length}/3 séances</p>`).join("")}
+function renderExercises(){let f=document.getElementById("filter").value;document.getElementById("exercises").innerHTML=data.filter(x=>f==="all"||x.c===f).map((x,i)=>`<article class="exercise"><div class="row"><h3>${x.n}</h3><span class="tag">${x.c}</span></div><p>${x.d}</p><p><b>Départ :</b> ${x.dose}</p><details><summary><b>Voir les étapes et conseils</b></summary><ol>${x.s.map(s=>`<li>${s}</li>`).join("")}</ol><p><b>Conseil :</b> ${x.tip}</p></details></article>`).join("")}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));["home","plan","library","progress"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==b.dataset.tab))});
+document.getElementById("filter").onchange=renderExercises;
+let ws=document.getElementById("week");for(let i=1;i<=12;i++){let o=document.createElement("option");o.value=i;o.textContent="Semaine "+i;ws.append(o)}ws.value=state.week;ws.onchange=()=>{state.week=+ws.value;save();renderChecks()};
+document.getElementById("notes").value=state.notes||"";document.getElementById("savenotes").onclick=()=>{state.notes=document.getElementById("notes").value;save();document.getElementById("saved").textContent="Note enregistrée sur cet appareil."};
+window.setDone=setDone;renderChecks();renderExercises();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+</body></html>

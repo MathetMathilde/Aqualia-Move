@@ -1,0 +1,25 @@
+{
+  "name": "Aqualia Move",
+  "short_name": "Aqualia",
+  "description": "Carnet personnel de callisthénie, force et souplesse",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e9fbfb",
+  "theme_color": "#dff5f4",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
